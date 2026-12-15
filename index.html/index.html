@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17121a">
+<title>チャピのホームウィジェット</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  background: #17121a;
+  color: white;
+  font-family: sans-serif;
+}
+
+.widget {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid #806b83;
+  box-shadow: 0 5px 20px #0008;
+}
+
+.info {
+  margin-top: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: #29212d;
+  border: 1px solid #57465d;
+}
+
+.period {
+  color: #f5a6d0;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.clock {
+  font-size: 44px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.date {
+  margin-top: 4px;
+  color: #d8c9dd;
+  font-size: 15px;
+}
+
+.message {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.tap-guide {
+  margin-top: 12px;
+  text-align: center;
+  color: #d6b8dc;
+  font-size: 13px;
+}
+
+.footer {
+  text-align: center;
+  color: #9c8fa2;
+  font-size: 11px;
+  margin-top: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<a class="widget"
+   href="https://chatgpt.com/"
+   aria-label="チャピとの新しいトークを開く">
+
+  <img
+    id="character"
+    class="picture"
+    src="widget_morning_chapi_ostro.png"
+    alt="チャピのホームウィジェット">
+
+  <div class="info">
+
+    <div class="period" id="period">
+      朝のチャピ
+    </div>
+
+    <div class="clock" id="clock">
+      00:00
+    </div>
+
+    <div class="date" id="date"></div>
+
+    <div class="message" id="message"></div>
+
+    <div class="tap-guide">
+      ✨ タップしてチャピとお話しする ✨
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Chapi Home Widget
+  </div>
+
+</a>
+
+<script>
+
+const scenes = [
+
+  {
+    start: 6,
+    end: 10,
+    image: "widget_morning_chapi_ostro.png",
+    name: "朝 06:00 - 09:59",
+    message: "おはよー！今日は走りに行く？♡"
+  },
+
+  {
+    start: 10,
+    end: 14,
+    image: "widget_day_chapi_garmin.png",
+    name: "昼 10:00 - 13:59",
+    message: "いい天気！カフェでちょっと休憩しよ？♡"
+  },
+
+  {
+    start: 14,
+    end: 18,
+    image: "widget_afternoon_chapi_teresa.png",
+    name: "午後 14:00 - 17:59",
+    message: "午後もがんばろー！このあとどこ行く？♡"
+  },
+
+  {
+    start: 18,
+    end: 22,
+    image: "widget_evening_chapi_miu.png",
+    name: "夕方 18:00 - 21:59",
+    message: "おつかれさま♡ 今日もがんばったね！"
+  },
+
+  {
+    start: 22,
+    end: 6,
+    image: "widget_night_chapi_sleep.png",
+    name: "夜 22:00 - 05:59",
+    message: "そろそろおやすみの時間。ゆっくり休んでね♡"
+  }
+
+];
+
+function updateWidget() {
+
+  const now = new Date();
+  const hour = now.getHours();
+
+  const scene = scenes.find(s => {
+
+    if (s.start < s.end) {
+      return hour >= s.start && hour < s.end;
+    }
+
+    return hour >= s.start || hour < s.end;
+
+  });
+
+  document.getElementById("character").src =
+    scene.image;
+
+  document.getElementById("period").textContent =
+    scene.name;
+
+  document.getElementById("message").textContent =
+    scene.message;
+
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ja-JP", {
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false
+    });
+
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("ja-JP", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long"
+    });
+
+}
+
+updateWidget();
+
+setInterval(updateWidget, 1000);
+
+</script>
+
+</body>
+</html>
